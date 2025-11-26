@@ -1,4 +1,13 @@
 /* Reset and Base Styles */
+#tsparticles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -94,6 +103,117 @@ body {
     background-color: #333;
     margin: 3px 0;
     transition: 0.3s;
+}
+
+/* Theme Switcher */
+.theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theme-switcher i {
+    color: #64748b;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #2563eb;
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #f1f5f9;
+}
+
+body.dark-mode .navbar {
+    background: rgba(26, 26, 26, 0.95);
+}
+
+body.dark-mode .nav-link {
+    color: #f1f5f9;
+}
+
+body.dark-mode .hero {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+body.dark-mode .section-title {
+    color: #f1f5f9;
+}
+
+body.dark-mode .about, body.dark-mode .experience, body.dark-mode .contact {
+    background: #1e293b;
+}
+
+body.dark-mode .skill-category, body.dark-mode .timeline-content, body.dark-mode .project-card, body.dark-mode .contact-form, body.dark-mode .stat {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+body.dark-mode .skill-category h3, body.dark-mode .timeline-header h3, body.dark-mode .project-content h3, body.dark-mode .contact-item h4 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .hero-subtitle, body.dark-mode .hero-description, body.dark-mode .about-text p, body.dark-mode .timeline-content li, body.dark-mode .project-content p, body.dark-mode .contact-item p {
+    color: #94a3b8;
+}
+
+body.dark-mode .form-group input, body.dark-mode .form-group textarea {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode .footer {
+    background: #0f172a;
 }
 
 /* Hero Section */
@@ -245,7 +365,7 @@ body {
 .section-title {
     text-align: center;
     font-size: 2.5rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 3rem;
     color: #1e293b;
 }
@@ -290,7 +410,7 @@ body {
 
 .stat h3 {
     font-size: 2rem;
-    color: #2563eb;
+    color: #ffc107;
     margin-bottom: 0.5rem;
 }
 
